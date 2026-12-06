@@ -2,7 +2,7 @@
 
 ## Goal
 
-Evaluate whether a research agent can answer public Brazilian-market questions with traceable evidence, correct calculations, and explicit limits. The evaluation harness reads only public SILO data through the API. It does not connect to a database or use private data. The current runner uses the SILO SDK/API and does not invoke `silo-mcp`.
+Evaluate whether a research agent can answer public Brazilian-market questions with traceable evidence, correct calculations, and explicit limits. The current runner reads public SILO data through MCP v2. The original baseline used the v1 SDK.
 
 ## The 12 cases
 
@@ -30,19 +30,22 @@ The agent receives only the case question. An independent reviewer compares the 
 
 ## How to run
 
-The harness source and case runner are maintained in [SILO-BZ](https://github.com/PedroDnT/SILO-BZ/tree/main/research_examples); this repository records the evaluation contract and results. Clone SILO-BZ and follow its `research_examples/agent_eval.py` setup. Validate configuration first:
+The harness source, setup instructions, and case runner are maintained in [SILO-BZ](https://github.com/PedroDnT/SILO-BZ/tree/main/research_examples). Clone SILO-BZ and run the offline budget check, then the read-only MCP v2 preflight.
 
 ```bash
-python research_examples/agent_eval.py
+python research_examples/agent_eval.py --transport mcp-v2
+python research_examples/agent_eval.py --transport mcp-v2 --preflight
 ```
 
-Before a paid run, create a fresh, passing, read-only API preflight report for the configured SILO API. Then run:
+For an authorized paid run, select the transport and the spend cap explicitly. The runner repeats the live MCP v2 preflight before it makes model requests.
 
 ```bash
-python research_examples/agent_eval.py --run --preflight-report PATH --budget-usd 20
+python research_examples/agent_eval.py --transport mcp-v2 --run --budget-usd 20
 ```
 
-The current runner uses the API client, has a maximum of five substantive data calls per case, and requires a passing live preflight for the relevant research RPCs before paid requests. It reads `SILO_URL`, `SILO_ANON_KEY`, and `OPENAI_API_KEY` from the environment (or the ignored `.env` for the OpenAI key). Never commit credentials.
+The runner limits each case to five substantive data calls. It reads `OPENAI_API_KEY` from the environment or the ignored `.env` for paid requests. Anonymous MCP v2 access is the default. `SILO_USER_JWT` selects the caller's signed-in access. Keep credentials out of version control.
+
+Use the archived v1 results and grading to review the original baseline. The [SILO-BZ runbook](https://github.com/PedroDnT/SILO-BZ/tree/main/research_examples#live-agent-evaluation) documents the MCP v2 results and the legacy transport used to reproduce earlier runs.
 
 ## Spend cap (US$20)
 
