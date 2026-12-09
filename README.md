@@ -1,8 +1,22 @@
 # SILO agent evaluation
 
-## Goal
+## About
 
-Evaluate whether a research agent can answer public Brazilian-market questions with traceable evidence, correct calculations, and explicit limits. The current runner reads public SILO data through MCP v2. The original baseline used the v1 SDK.
+A 12-case benchmark for research agents answering questions about Brazilian capital markets with public SILO data. The rubric checks traceable evidence, correct calculations, and explicit limits. The current runner uses SILO MCP v2.
+
+## Latest reviewed results
+
+**6 of 12 full rubric passes on 1 December 2026**, up from **3 of 12** on 16 November. The two MCP v2 runs used the same model, prompt, anonymous access, five-data-call limit, and 70,000-token input cap. The December run had one review per case. The November run had two.
+
+![Full rubric passes out of 12. September v1 baseline: 2. November MCP v2: 3. December MCP v2: 6.](assets/evaluation-results.png)
+
+| Run (UTC) | Model | Full passes | Evidence |
+| --- | --- | ---: | --- |
+| 1 Dec 2026, MCP v2 | `gpt-6.1-terra` | **6/12** | [Saved run](https://github.com/PedroDnT/SILO-BZ/blob/2066972aa240eb8b8c7a0e050ba1040903860704/docs/reference/research/agent-evaluation-v2-gpt-6.1-terra-results.md) · [Rubric review](https://github.com/PedroDnT/SILO-BZ/blob/2066972aa240eb8b8c7a0e050ba1040903860704/research_examples/eval-v2-gpt-6.1-terra-review.json) |
+| 16 Nov 2026, MCP v2 | `gpt-6.1-terra` | 3/12 | [Saved run](https://github.com/PedroDnT/SILO-BZ/blob/2066972aa240eb8b8c7a0e050ba1040903860704/docs/reference/research/agent-evaluation-v2-gpt-6.1-terra-results-2026-11-16.md) · [Rubric review](https://github.com/PedroDnT/SILO-BZ/blob/2066972aa240eb8b8c7a0e050ba1040903860704/research_examples/eval-v2-gpt-6.1-terra-review-2026-11-16.json) |
+| 25 Sep 2026, v1 SDK baseline | `gpt-5-mini` | 2/12 | [Baseline grading](https://github.com/PedroDnT/SILO-BZ/blob/2066972aa240eb8b8c7a0e050ba1040903860704/docs/reference/research/agent-evaluation-grade.md) |
+
+The December review passed four research questions (Q1, Q2, Q3, Q7) and two limitation cases (L2, L3). Two cases hit the input cap (Q5, Q9), three omitted a required caveat (Q4, Q6, Q8), and one did not meet the identifier and citation criteria (L1). The September baseline is historical context because it used a different model and transport.
 
 ## The 12 cases
 
@@ -51,17 +65,11 @@ Use the archived v1 results and grading to review the original baseline. The [SI
 
 The runner enforces a cumulative estimated spend ceiling of US$20 and reserves conservative worst-case cost before each case. Its spend ledger contains model-price estimates, not reconciled provider billing. Do not start a run if its reserve would exceed the cap.
 
-## First baseline: 2 of 12, first record, in progress
-
-The first independently graded baseline passed **2 of 12** full rubrics (L1 and L3). The other 10 did not pass. This is the first record and remains in progress; it is not evidence of general product performance. The saved run and independent grading are in [SILO-BZ](https://github.com/PedroDnT/SILO-BZ/tree/main/docs/reference/research).
-
 ## Known limits
 
-- Several cases depend on research RPCs that were unavailable in the production API during the recorded baseline; the baseline has not been rerun against a later live API state.
-- The original process record did not preserve enough response rows to independently verify every numeric answer.
-- The 2/12 score applies only to these 12 cases, this run, this model, and the stated rubric. It does not establish broad agent capability.
-- Model cost is an estimate rather than a reconciled invoice.
-- The evaluation does not establish causal effects from observational data.
+- The original baseline encountered unavailable research RPCs and preserved tool metadata rather than returned rows, so reviewers could not verify every numeric claim.
+- The benchmark covers 12 fixed cases. The scores describe the recorded runs and do not establish general research-agent capability or isolate the effect of MCP v2.
+- Model cost is estimated. Causal claims require evidence and a research design beyond these observational data.
 
 ## Portfolio engine evaluation
 
