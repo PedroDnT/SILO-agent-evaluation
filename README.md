@@ -59,7 +59,7 @@ python research_examples/agent_eval.py --transport mcp-v2 --run --budget-usd 20
 
 The runner limits each case to five substantive data calls. It reads `OPENAI_API_KEY` from the environment or the ignored `.env` for paid requests. Anonymous MCP v2 access is the default. `SILO_USER_JWT` selects the caller's signed-in access. Keep credentials out of version control.
 
-Use the archived v1 results and grading to review the original baseline. The [SILO-BZ runbook](https://github.com/PedroDnT/SILO-BZ/tree/main/research_examples#live-agent-evaluation) documents the MCP v2 results and the legacy transport used to reproduce earlier runs.
+The benchmark uses the 14 resource tools from [SILO MCP v2](https://octo-98895abd.mintlify.site/api-docs/v2/mcp). The four Special Situations shortcuts, the dossier and session-only REST operations are outside the benchmark. Use [saved results and grading](#latest-reviewed-results) for the v1 baseline. See the [runbook](https://github.com/PedroDnT/SILO-BZ/tree/main/research_examples#live-agent-evaluation) for the MCP v2 preflight and scoring rules.
 
 ## Spend cap (US$20)
 
